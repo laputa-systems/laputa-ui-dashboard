@@ -27,7 +27,7 @@ The package is published to the stuff npm registry. Route the scope there in `.n
 pnpm add @laputa-systems/ui-dashboard
 ```
 
-`solid-js` and `@solidjs/web` (`>=2.0.0-rc.18`) are optional peers. Install them only when you
+`solid-js` and `@solidjs/web` (`^2.0.4`) are optional peers. Install them only when you
 import the JS entry; a CSS-only consumer needs neither.
 
 ## Solid usage
