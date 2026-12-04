@@ -81,8 +81,8 @@
     "test:browser": "playwright test"
   },
   "peerDependencies": {
-    "@solidjs/web": ">=2.0.0-rc.18",
-    "solid-js": ">=2.0.0-rc.18"
+    "@solidjs/web": "^2.0.4",
+    "solid-js": "^2.0.4"
   },
   "peerDependenciesMeta": {
     "@solidjs/web": {
@@ -94,11 +94,11 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
-    "@solidjs/vite-plugin": "3.0.0-next.57",
-    "@solidjs/web": "2.0.0-rc.20",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "2.0.4",
     "oxlint": "1.93.0",
     "vitest": "5.1.0",
-    "solid-js": "2.0.0-rc.20",
+    "solid-js": "2.0.4",
     "tsrs": "0.25.0-ts7.1.0-beta",
     "vite": "8.3.8"
   },

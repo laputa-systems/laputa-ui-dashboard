@@ -1,4 +1,3 @@
-import { getOwner, runWithOwner } from "solid-js";
 import { runHydrationEvents, type JSX } from "@solidjs/web";
 import { forwardProps, restProps } from "../internal/forward";
 
@@ -35,7 +34,6 @@ export function Button(props: ButtonProps): JSX.Element {
     props.leadingIcon != null || props.trailingIcon != null ? "ui-btn-with-icons" : undefined,
     props.class
   ].filter(Boolean).join(" ");
-  const owner = getOwner();
 
   if (import.meta.env.SSR) {
     return (
@@ -56,7 +54,6 @@ export function Button(props: ButtonProps): JSX.Element {
 
   const element = (
     <button
-      ref={node => runWithOwner(owner, () => forwardProps(node, props, buttonOmitted))}
       type={props.type ?? "button"}
       disabled={props.disabled || props.busy}
       aria-busy={props.busy ? "true" : props["aria-busy"]}
@@ -67,7 +64,8 @@ export function Button(props: ButtonProps): JSX.Element {
       {props.children}
       {props.trailingIcon != null ? <span class="ui-btn-icon-slot" aria-hidden="true">{props.trailingIcon}</span> : null}
     </button>
-  );
+  ) as HTMLButtonElement;
+  forwardProps(element, props, buttonOmitted);
   runHydrationEvents();
   return element;
 }
@@ -92,7 +90,6 @@ const iconButtonOmitted = (key: string) =>
 
 export function IconButton(props: IconButtonProps): JSX.Element {
   const classes = () => ["ui-icon-btn", props.appearance !== undefined && props.appearance !== "default" ? `ui-button-${props.appearance}` : undefined, props.class].filter(Boolean).join(" ");
-  const owner = getOwner();
 
   if (import.meta.env.SSR) {
     return (
@@ -111,7 +108,6 @@ export function IconButton(props: IconButtonProps): JSX.Element {
 
   const element = (
     <button
-      ref={node => runWithOwner(owner, () => forwardProps(node, props, iconButtonOmitted))}
       type={props.type ?? "button"}
       disabled={props.disabled || props.busy}
       aria-busy={props.busy ? "true" : props["aria-busy"]}
@@ -120,7 +116,8 @@ export function IconButton(props: IconButtonProps): JSX.Element {
     >
       {props.children}
     </button>
-  );
+  ) as HTMLButtonElement;
+  forwardProps(element, props, iconButtonOmitted);
   runHydrationEvents();
   return element;
 }
