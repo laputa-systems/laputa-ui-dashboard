@@ -10,7 +10,7 @@
 
 ## Follow-up plan
 
-1. **Timing acceptance.** The [Stats integration report](https://github.com/joshuarli/stats/blob/master/docs/dashboard-integration-milestone.md) records the `11b62c4` rerun. The owner accepted the remaining 35–50 ms cold cost on 2026-11-10.
+1. **Timing acceptance.** The Stats [dashboard integration record](https://github.com/joshuarli/stats/blob/master/docs/frontend-efficiency.md#dashboard-integration-record) summarizes the rerun (the `11b62c4` report was consolidated there). The owner accepted the remaining 35–50 ms cold cost on 2026-11-10.
 2. **Dark theme adoption** waits for a product that wants it; the sheet ships and is contrast-tested.
 3. **Discover search focus ring.** Landed in Discover `eea2c05`: the search field keeps an inset accent ring, covered by a browser test.
 4. **Visual regression gallery.** Stats already commits 69 page goldens under `cloudflare/test/ui`. Discover has none, and its pages render from the live `catalog.sqlite` and gitignored, rights-constrained media, so committed goldens of real pages would churn with every catalog edit. A Discover gallery first needs a fixture catalog with cleared images; design that with the Discover experience work.

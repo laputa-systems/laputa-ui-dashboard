@@ -28,15 +28,6 @@ Next: 10
 - **Fix with:** bench-pyramid
 - **Effort:** M
 
-### LUD-8 · P4 · Replace machine-specific Stats report link
-
-- **Area:** documentation
-- **Where:** docs/affectui-plan.md:7
-- **Problem:** The paused plan links to an absolute path under a developer home directory, so readers without that checkout cannot open the referenced integration evidence; mdtool check reports L001.
-- **Recommendation:** Replace the local link with a stable repository URL for the referenced report if available, or describe where the evidence can be found.
-- **Fix with:** technical-writing
-- **Effort:** S
-
 ### LUD-9 · P4 · Decide whether to add a coverage provider for make coverage
 
 - **Area:** Needs owner · tests

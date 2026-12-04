@@ -4,6 +4,9 @@ Read [README.md](README.md), [component reference](docs/components.md), and the 
 source and tests before changes. Preserve public exports, CSS classes, tokens, appearance,
 and both Solid and CSS-only use. Keep documentation and behavioral tests with contract changes.
 Run `make check` locally. Do not run formatters.
+Topic docs: [theming](docs/theming.md), [patterns](docs/patterns.md), [demo](docs/demo.md),
+[AffectUI catalog](docs/affectui-catalog.md) and [plan](docs/affectui-plan.md), and the
+[multi-product plan](docs/multi-product-plan.md).
 The [agent evaluation scenarios](docs/agent-evaluation.md) are unexecuted prompts, not results.
 
 The roadmap, [docs/roadmap.md](docs/roadmap.md), holds all current and future work; its Status is the resume point.
@@ -12,11 +15,9 @@ The roadmap, [docs/roadmap.md](docs/roadmap.md), holds all current and future wo
 
 `make clean` removes the generated directories `dist`. It preserves the installed environment and refuses symlinked outputs.
 
-- `make test-ci` runs type-aware lint, type checks, and 68 unit and
-  package tests. On macOS ARM64 it took 4.47 s after installation and
-  3.38 s on repeat. `pnpm run lint` took 0.31 s and reported 49 warnings.
-- `make check` also builds the package and runs 338 Chromium cases.
-  The full local command took 18.88 s. Read `.node-version` and
+- `make test-ci` runs `pnpm run check`: type-aware lint, type checks, and Vitest. `make check` runs
+  `typecheck`, `test` and `test-browser`, so it builds the package and runs the Chromium
+  cases but omits lint (LUD-5). Run both before handing off. Read `.node-version` and
   `package.json` for the runtime and package manager pins.
 - `tests/types.ts` checks TSX types. `tests/ui.test.tsx` checks component
   behavior and server rendering. `tests/packed.test.ts` exercises the
@@ -25,11 +26,9 @@ The roadmap, [docs/roadmap.md](docs/roadmap.md), holds all current and future wo
   CSS-only editorial usage. Demo coverage exercises the fixture inventory.
 - Edit: `pnpm exec playwright test tests/browser/geometry.spec.ts --grep
   'modal confines' --workers=1` checks modal focus and inertness against
-  the built `dist`; rebuild after changing source (observed 0.99 s runner time).
+  the built `dist`; rebuild after changing source.
 - Change: `make test` builds and checks TSX, server rendering and the packed
   consumer. `make test-browser` builds and checks Chromium interactions.
-  Full: `make check` runs both plus typecheck (observed 20.20 s under load;
-  68 unit/package and 338 browser cases before the focus test).
 - Package exports and built files: `tests/packed.test.ts`; modal focus and
   dismissal: `tests/browser/geometry.spec.ts`; popover and forms: `tests/browser/affectui.spec.ts`;
   search: `tests/browser/search-dialog.spec.ts`; tables: `tests/ui.test.tsx`
@@ -38,5 +37,5 @@ The roadmap, [docs/roadmap.md](docs/roadmap.md), holds all current and future wo
 - Coverage is unmeasured: no `make coverage` target or declared Vitest coverage
   provider. Stryker is not installed. Browser tests exercise built artifacts,
   so rebuilding is essential before fault injection.
-- Performance workload is unspecified. The browser cases cover behavior
+- Performance workload is unspecified (LUD-6, LUD-7). The browser cases cover behavior
   and layout. In-scope consumers include Stats, Stuff, and bctl.
