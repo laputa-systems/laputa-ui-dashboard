@@ -1,6 +1,7 @@
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { DataTable, type DataColumn } from "./DataTable";
+import { validateDataChoice, type BreakdownDimension } from "./choice";
 
 export interface BreakdownSeries {
   readonly id: string;
@@ -16,18 +17,6 @@ export interface BreakdownCategory {
   readonly id: string;
   readonly label: string;
   readonly values: readonly BreakdownValue[];
-}
-
-export interface BreakdownDimensionOption {
-  readonly id: string;
-  readonly label: string;
-}
-
-export interface BreakdownDimension {
-  readonly label: string;
-  readonly value: string;
-  readonly options: readonly BreakdownDimensionOption[];
-  readonly onChange?: ((value: string) => void) | undefined;
 }
 
 export interface BreakdownDimensions {
@@ -69,17 +58,7 @@ export function BreakdownChart(props: BreakdownChartProps): JSX.Element {
       seriesIds.add(series.id);
     }
     if (props.dimensions) {
-      for (const dimension of [props.dimensions.measure, props.dimensions.category, props.dimensions.stack]) {
-        if (!dimension.label.trim()) throw new Error("BreakdownChart dimension labels must be nonempty");
-        if (dimension.options.length < 1 || dimension.options.length > 100) throw new RangeError("BreakdownChart dimensions require 1 to 100 options");
-        const ids = new Set<string>();
-        for (const option of dimension.options) {
-          if (!option.id.trim() || !option.label.trim()) throw new Error("BreakdownChart dimension option IDs and labels must be nonempty");
-          if (ids.has(option.id)) throw new Error("BreakdownChart dimension option IDs must be unique");
-          ids.add(option.id);
-        }
-        if (!ids.has(dimension.value)) throw new Error("BreakdownChart dimension value must identify an option");
-      }
+      for (const dimension of [props.dimensions.measure, props.dimensions.category, props.dimensions.stack]) validateDataChoice(dimension, "BreakdownChart dimension");
     }
     if (props.seriesSelection) {
       const selected = new Set<string>();

@@ -3,6 +3,45 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 
+test("@C034-a ranks parts and retains focused identity through updates", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/compact-breakdown.html");
+  const breakdown = page.getByRole("region", { name: "Build volume" });
+  await expect(breakdown).toContainText("Decreased 5% · Good");
+  await expect(breakdown).toContainText("Not accounted for by known parts: 10 builds");
+  const alpha = breakdown.locator('li[data-part-id="alpha"]');
+  await expect(alpha).toContainText("60%");
+  await alpha.focus();
+  await expect(breakdown.locator('.ui-compact-breakdown-segment[data-part-id="alpha"]')).toHaveAttribute("data-active", "");
+  await page.getByRole("button", { name: "Refresh parts" }).evaluate((button: HTMLButtonElement) => button.click());
+  await expect(alpha).toBeFocused();
+  await expect(alpha).toContainText("20%");
+  await expect(breakdown.locator("li").first()).toContainText("Beta");
+  await expect(breakdown.locator('.ui-compact-breakdown-segment[data-part-id="alpha"]')).toHaveAttribute("data-active", "");
+  await breakdown.getByRole("combobox", { name: "Period" }).selectOption("month");
+  await expect(page.getByTestId("period-requests")).toHaveText("1");
+  await page.getByRole("button", { name: "Show zero" }).click();
+  await expect(breakdown).toContainText("Not defined for zero total");
+  await expect(breakdown.locator(".ui-compact-breakdown-bar")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show unknown" }).click();
+  await expect(breakdown).toContainText("Total unavailable");
+  await expect(breakdown).toContainText("Share unavailable");
+  expect(errors).toEqual([]);
+});
+
+test("@C034-a fits a narrow embedded panel", async ({ page }) => {
+  await page.goto("/compact-breakdown.html");
+  await page.getByTestId("container").evaluate(element => { (element as HTMLElement).style.width = "240px"; });
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.evaluate(() => { document.body.style.zoom = "2"; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test("@C025-a shows the host's change meanings and empty state", async ({ page }) => {
   await page.goto("/change-summary.html");
   const summary = page.getByRole("region", { name: "Build health" });

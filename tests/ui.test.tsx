@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { BreakdownChart, ChangeSummary, DataTable } from "../src/data";
+import { BreakdownChart, ChangeSummary, CompactBreakdown, DataTable } from "../src/data";
 import { renderToString } from "@solidjs/web";
 import { Checkbox, Combobox, dateRangeComparison, DateRangePicker, Dropzone, MultiCombobox, NativeSelect, RadioGroup, Select, Switch, TagInput, TextArea, TextField } from "../src/forms";
 import { ActionStatus, createToastStore, NotificationStack, Progress, Toaster } from "../src/feedback";
@@ -45,6 +45,15 @@ describe("@laputa-systems/ui-dashboard", () => {
     expect(() => render([{ id: "first", label: "First", values: [{ seriesId: "built", value: 1e308 }, { seriesId: "failed", value: 1e308 }] }])).toThrow(RangeError);
     expect(() => render(Array.from({ length: 41 }, (_, index) => ({ ...categories[0]!, id: String(index) })))).toThrow(RangeError);
     expect(() => renderToString(() => <BreakdownChart label="Builds" series={series} categories={categories} formatValue={() => " "} />)).toThrow("nonempty");
+  });
+  it("keeps compact breakdown totals and shares explicit", () => {
+    const period = { label: "Period", value: "week", options: [{ id: "week", label: "Week" }] };
+    const render = (total: { kind: "known"; value: number } | { kind: "unknown"; message: string }, parts: readonly { id: string; label: string; value: number | null }[]) => renderToString(() => <CompactBreakdown label="Builds" period={period} total={total} parts={parts} formatValue={String} formatShare={value => `${value * 100}%`} />);
+    expect(render({ kind: "known", value: 10 }, [{ id: "a", label: "Alpha", value: 4 }])).toContain("40%");
+    expect(render({ kind: "known", value: 0 }, [{ id: "a", label: "Alpha", value: 0 }])).toContain("Not defined for zero total");
+    expect(render({ kind: "unknown", message: "Total unavailable" }, [{ id: "a", label: "Alpha", value: null }])).toContain("Share unavailable");
+    expect(() => render({ kind: "known", value: 5 }, [{ id: "a", label: "Alpha", value: 6 }])).toThrow("total");
+    expect(() => render({ kind: "known", value: 10 }, [{ id: "a", label: "Alpha", value: -1 }])).toThrow("nonnegative");
   });
   it("reports change direction and interpretation independently", () => {
     const html = renderToString(() => <ChangeSummary label="Build health" period="Last week" items={[{ id: "latency", label: "Latency", value: "120 ms", change: { kind: "known", direction: "decrease", amount: "10 ms", interpretation: "good" } }, { id: "errors", label: "Errors", value: "Unknown", change: { kind: "unavailable", message: "No comparison" } }]} />);
