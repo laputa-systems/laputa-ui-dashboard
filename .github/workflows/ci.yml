@@ -34,7 +34,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install owned tools
-        uses: laputa-systems/buildlib/setup@v0.16.1
+        uses: laputa-systems/buildlib/setup@v0.17.0
         with:
           tools: git node
           lock: .github/tools.lock.json
