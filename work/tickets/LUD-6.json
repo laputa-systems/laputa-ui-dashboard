@@ -1,0 +1,19 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/laputa-ui-dashboard",
+    "id": "LUD-6"
+  },
+  "title": "Detect shipped dashboard payload growth",
+  "priority": "P3",
+  "state": "open",
+  "problem": "Packed tests check that CSS and JavaScript entries exist but impose no size comparison; growth in shipped styles or consumer bundles can slow page loads without a local check noticing. Historical gzip figures are snapshots, not a current gate. Where: package.json:15-71; scripts/build-css.mjs:19-50; tests/packed.test.ts:11-26; docs/affectui-plan.md:44.",
+  "recommendation": "Measure compressed CSS and representative packed consumer bundles against an appropriate reviewed baseline, including CSS-only and selective imports; report attribution and scope.",
+  "scope": [
+    "package.json",
+    "scripts/build-css.mjs",
+    "tests/packed.test.ts",
+    "docs/affectui-plan.md"
+  ]
+}

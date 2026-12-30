@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/laputa-ui-dashboard",
+    "id": "LUD-9"
+  },
+  "title": "Decide whether to add a coverage provider for make coverage",
+  "priority": "P4",
+  "state": "open",
+  "problem": "No Vitest coverage provider or mutation tool is declared, so line or branch coverage cannot be measured; adding one is a new dependency. The deslop campaign that filed this ticket is closed (PR #21). Where: package.json:95-104 devDependencies; Makefile:8. Area: Needs owner · tests.",
+  "recommendation": "Decide whether to add a pinned coverage provider served by the stuff registries and a make coverage target, or record coverage as out of scope.",
+  "decision_ids": [
+    "LUD-9/coverage-provider"
+  ]
+}

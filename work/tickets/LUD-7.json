@@ -1,0 +1,19 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/laputa-ui-dashboard",
+    "id": "LUD-7"
+  },
+  "title": "Measure representative dashboard rendering and interaction",
+  "priority": "P3",
+  "state": "open",
+  "problem": "Browser and SSR tests assert behavior with small fixtures but do not measure rendering, layout, interaction latency or resource cost on representative dashboards. A user-visible slowdown can pass these checks; the historical Stats timing is not a local repeatable workload. Where: tests/browser/geometry.spec.ts:31-56; tests/packed.test.ts:95-108; playwright.config.ts:5-13; docs/multi-product-plan.md:13.",
+  "recommendation": "Define representative consumer journeys and completed-work checks, then add repeatable timing and resource measurements with a valid baseline and browser profiling for attribution.",
+  "scope": [
+    "tests/browser/geometry.spec.ts",
+    "tests/packed.test.ts",
+    "playwright.config.ts",
+    "docs/multi-product-plan.md"
+  ]
+}

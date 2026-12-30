@@ -1,0 +1,18 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/laputa-ui-dashboard",
+    "id": "LUD-5"
+  },
+  "title": "Provide a local lint gate",
+  "priority": "P3",
+  "state": "open",
+  "problem": "make check and make test omit type-aware lint, and make lint has no target; contributors following the local check command can miss warnings or errors that CI's make test-ci reports via pnpm run check. Where: Makefile:8,32-48; package.json:74-81; .github/workflows/ci.yml:53-54.",
+  "recommendation": "Expose a local lint target and include lint in the documented local check path, preserving the existing type-aware lint configuration.",
+  "scope": [
+    "Makefile",
+    "package.json",
+    ".github/workflows/ci.yml"
+  ]
+}
