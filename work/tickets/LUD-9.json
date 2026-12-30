@@ -1,16 +1,1 @@
-{
-  "kind": "ticket",
-  "version": 2,
-  "ref": {
-    "repo": "laputa-systems/laputa-ui-dashboard",
-    "id": "LUD-9"
-  },
-  "title": "Decide whether to add a coverage provider for make coverage",
-  "priority": "P4",
-  "state": "open",
-  "problem": "No Vitest coverage provider or mutation tool is declared, so line or branch coverage cannot be measured; adding one is a new dependency. The deslop campaign that filed this ticket is closed (PR #21). Where: package.json:95-104 devDependencies; Makefile:8. Area: Needs owner · tests.",
-  "recommendation": "Decide whether to add a pinned coverage provider served by the stuff registries and a make coverage target, or record coverage as out of scope.",
-  "decision_ids": [
-    "LUD-9/coverage-provider"
-  ]
-}
+{"decision_ids":["LUD-9/coverage-provider"],"done_when":["The dashboard maintainer runs make check against the rebuilt package and verifies the existing type, unit and browser checks pass. Document that line and branch coverage remain unmeasured.","If a specific gap justifies a provider, verify the exact provider and Vitest versions resolve from Stuff and demonstrate a reproducible report and a failing control for that gap before introducing a required target."],"kind":"ticket","priority":"P4","problem":"The dashboard runs Vitest and browser checks. It has no line or branch coverage provider. The demo-coverage target checks demo inventory. No specific escaped defect or acceptance threshold currently requires another dependency.","recommendation":"Keep the current test stack. Reconsider a provider only for a named coverage gap with a measurable outcome and a maintained pin available through Stuff.","ref":{"id":"LUD-9","repo":"laputa-systems/laputa-ui-dashboard"},"scope":["package.json","pnpm-lock.yaml","Makefile","vitest.config.ts","tests"],"state":"open","title":"Keep coverage tooling out until it addresses a measured test gap","version":2}
